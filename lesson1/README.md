@@ -52,6 +52,15 @@ git clone https://github.com/kazweda/ollama-handson.git
 cd ollama-handson/lesson1
 ```
 
+> **Windows の場合:** `~/repos` は `C:\Users\<ユーザー名>\repos` になります。デスクトップやドキュメントは OneDrive の同期対象になっていることが多いので避けてください。ユーザー名に日本語や空白が含まれる場合は、`C:\repos` のように日本語・空白を含まない場所を使うと確実です。
+>
+> Windows PowerShell 5.1（Windows 標準の PowerShell）では `&&` が使えないため、1 行目は次のように分けて実行してください（Git Bash や PowerShell 7 ではそのまま実行できます）。
+>
+> ```powershell
+> mkdir ~/repos
+> cd ~/repos
+> ```
+
 以降のコマンドは、この `lesson1` フォルダで実行します。
 
 ### 1. Ollama のインストール
