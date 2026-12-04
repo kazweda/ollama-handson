@@ -74,7 +74,7 @@ Ollama はデスクトップアプリとしても動作し、モデルのダウ�
 
 Python 3.11 以上を推奨します（3.10 は2026年10月でサポート終了のため）。お使いのPCにそれより新しいバージョンが入っていれば、そちらでも問題ありません。
 
-インストールされていない場合は https://www.python.org/downloads/ からダウンロードしてください。
+インストールされていない場合は https://www.python.org/downloads/ からダウンロードしてください。Windows では、このページから入手できる Python install manager でのインストールがおすすめです。
 
 > 環境によっては `python` を `python3` に、`pip` を `pip3` に読み替えてください。
 
