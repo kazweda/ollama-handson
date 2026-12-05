@@ -112,12 +112,6 @@ pip install -r requirements.txt
 
 どちらか1つでOKです。迷ったら `gemma3:1b` から始めましょう。
 
-> ステップアップの画像認識（`03_vision.py`）では、既定で `gemma4:e2b` を使います。ダウンロードは約4.6GB（Mac では約7.5GB）と大きいので、試したい方はこちらも事前にダウンロードしておいてください。
->
-> ```bash
-> ollama pull gemma4:e2b
-> ```
-
 ```bash
 # 軽量版（おすすめ）
 ollama pull gemma3:1b
@@ -126,7 +120,13 @@ ollama pull gemma3:1b
 ollama pull gemma3:4b
 ```
 
-> **動作環境の目安:** GPUがない一般的なノートPCでもCPUだけで動作します。目安として `gemma3:1b` はRAM 4GB程度〜、`gemma3:4b` はRAM 8GB程度〜あれば快適に動きます。お使いのPCのメモリが少ない場合は `gemma3:1b` を選んでください。`gemma4:e2b` は RAM 16GB 以上の PC で動作を確認しています。
+> **動作環境の目安:** GPUがない一般的なノートPCでもCPUだけで動作します。目安として `gemma3:1b` はRAM 4GB程度〜、`gemma3:4b` はRAM 8GB程度〜あれば快適に動きます。お使いのPCのメモリが少ない場合は `gemma3:1b` を選んでください。
+
+> ステップアップの画像認識（`03_vision.py`）では、既定で `gemma4:e2b` を使います。ダウンロードは約4.6GB（Mac では約7.5GB）と大きいので、試したい方はこちらも事前にダウンロードしておいてください。RAM 32GB の Windows PC（GPU なし）と RAM 24GB の Mac で動作を確認しています。
+>
+> ```bash
+> ollama pull gemma4:e2b
+> ```
 
 ### 4. 動作確認
 
