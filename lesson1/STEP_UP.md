@@ -16,17 +16,19 @@
 
 ```bash
 # モデルの対応機能を確認
-ollama show gemma3:4b
+ollama show gemma4:e2b
 # → Capabilities に "vision" と表示されればOK
 
-# 画像を渡して説明させる
+# 画像を渡して説明させる（既定のモデルは gemma4:e2b）
 python 03_vision.py photo.jpg
 
 # プロンプトを変えることもできます
 python 03_vision.py photo.jpg --prompt "この画像に写っている文字を読み取ってください"
 ```
 
-> **注意:** `gemma3:1b` は vision 非対応です。画像認識を試すには `gemma3:4b` 以上を使ってください。
+> **注意:** `gemma3:1b` は vision 非対応です。`03_vision.py` は既定で `gemma4:e2b` を使うので、先に `ollama pull gemma4:e2b` を済ませておいてください。`gemma4:e2b` は答える前に考える（thinking）ため、PC によっては 1 回に 10〜30 秒ほどかかります。
+>
+> ダウンロード済みの `gemma3:4b` でも、`--model` で指定すれば画像認識を試せます（`python 03_vision.py photo.jpg --model gemma3:4b`）。ただし、図形の左右を取り違えることがありました。
 
 > **他の選択肢:** `qwen3.5` シリーズは軽量サイズながら標準でテキスト・画像の両方に対応しています。テキストと画像認識を1つのモデルで使い分けたい場合はこちらを試してみてください。
 >
