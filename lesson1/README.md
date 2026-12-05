@@ -32,7 +32,7 @@ ChatGPT などのクラウドAIと違い、Ollama のローカルモデルは**�
 実際にオフラインで動くことは、後半の「ハンズオン」で確かめます。
 
 > **注意:** Ollama には `gemma4:cloud` のように `:cloud` が付いたクラウドモデルや Web 検索の機能もあり、これらを使うとプロンプトは Ollama のサーバーに送られます。Python から `--model gemma4:cloud` のように指定した場合も同じです。
-> この教材の既定モデル（`gemma3:1b` / `gemma3:4b`）はローカルモデルなので、特別な設定をしなくてもデータは外に出ません。
+> この教材の既定モデル（`gemma3:1b` / `gemma4:e2b`）はローカルモデルなので、特別な設定をしなくてもデータは外に出ません。
 >
 > 誤ってクラウドモデルを使わないようにしたい場合は、Ollama アプリの Settings で「Cloud」をオフにするのが手軽です。この設定は `~/.ollama/server.json` の `{"disable_ollama_cloud": true}` として保存され、ファイルを直接書き換えて Ollama を再起動しても同じです。Ollama 本体に対する設定なので、Python からの実行にも効きます。環境変数 `OLLAMA_NO_CLOUD=1` でも同じことができますが、Python 側ではなく Ollama アプリ側に設定する必要があります（設定方法は[公式FAQ](https://docs.ollama.com/faq)を参照）。
 
@@ -112,7 +112,11 @@ pip install -r requirements.txt
 
 どちらか1つでOKです。迷ったら `gemma3:1b` から始めましょう。
 
-> より新しい Gemma4 も公開されています。軽量化された QAT 版（`gemma4:e2b-it-qat` など）なら最小約4.3GBまで抑えられますが、それでも `gemma3:4b`（約3GB）より重く、低スペックPCでの体験を優先するため本ハンズオンでは Gemma3 を採用しています。
+> ステップアップの画像認識（`03_vision.py`）では、既定で `gemma4:e2b` を使います。ダウンロードは約4.6GB（Mac では約7.5GB）と大きいので、試したい方はこちらも事前にダウンロードしておいてください。
+>
+> ```bash
+> ollama pull gemma4:e2b
+> ```
 
 ```bash
 # 軽量版（おすすめ）
@@ -122,7 +126,7 @@ ollama pull gemma3:1b
 ollama pull gemma3:4b
 ```
 
-> **動作環境の目安:** GPUがない一般的なノートPCでもCPUだけで動作します。目安として `gemma3:1b` はRAM 4GB程度〜、`gemma3:4b` はRAM 8GB程度〜あれば快適に動きます。お使いのPCのメモリが少ない場合は `gemma3:1b` を選んでください。
+> **動作環境の目安:** GPUがない一般的なノートPCでもCPUだけで動作します。目安として `gemma3:1b` はRAM 4GB程度〜、`gemma3:4b` はRAM 8GB程度〜あれば快適に動きます。お使いのPCのメモリが少ない場合は `gemma3:1b` を選んでください。`gemma4:e2b` は RAM 16GB 以上の PC で動作を確認しています。
 
 ### 4. 動作確認
 

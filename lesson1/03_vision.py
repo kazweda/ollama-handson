@@ -5,8 +5,8 @@ import ollama  # noqa: F401 (TODO実装で使用します)
 parser = argparse.ArgumentParser()
 parser.add_argument('image', help='画像ファイルのパス')
 parser.add_argument(
-    '--model', default='gemma3:4b',
-    help='使用するモデル名 (default: gemma3:4b)',
+    '--model', default='gemma4:e2b',
+    help='使用するモデル名 (default: gemma4:e2b)',
 )
 parser.add_argument(
     '--prompt',
